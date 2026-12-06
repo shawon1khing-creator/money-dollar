@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block body %}<section class="panel"><h1>Your referral link</h1><p>Code: <b>{{user["referral_code"]}}</b></p><input readonly value="{{link}}" onclick="this.select()"><p>Referral cash bonus এখনো চালু নয়; funded reward pool ও anti-fraud rules যোগ করে পরে চালু করতে হবে।</p><a href="/dashboard">Back to dashboard</a></section>{% endblock %}

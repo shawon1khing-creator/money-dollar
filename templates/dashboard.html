@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block body %}
+
+<section class="dash">
+  <div>
+    <span class="tag">Money -$ USER WALLET</span>
+    <h1>Hello, {{user["name"]}}</h1>
+    <p>{{user["email"]}}</p>
+  </div>
+</section>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0">
+  <div style="background:#183d70;color:white;padding:20px 12px;border-radius:16px;text-align:center">
+    <small>⭐ POINTS WALLET</small>
+    <h2 style="font-size:27px;margin:12px 0">{{user["points_balance"]}}</h2>
+    <small>Points</small>
+  </div>
+  <div style="background:#087f5b;color:white;padding:20px 12px;border-radius:16px;text-align:center">
+    <small>💵 REAL MONEY</small>
+    <h2 style="font-size:27px;margin:12px 0">৳{{"%.2f"|format(user["balance_paisa"]/100)}}</h2>
+    <small>Withdrawable balance</small>
+  </div>
+</div>
+
+<section style="background:linear-gradient(135deg,#123d2c,#087f5b);color:white;padding:25px 16px;border-radius:20px;margin:22px 0;text-align:center">
+  <h1 style="font-size:30px;margin:5px">▶ WATCH ADS</h1>
+  <p>Watch approved ads and earn points</p>
+  <div style="font-size:22px;font-weight:bold;margin:14px">100 Points = ৳20</div>
+  <button class="btn" disabled>Ads coming soon</button>
+  <p style="font-size:13px">বৈধ Rewarded Ad Network এখনো সংযুক্ত হয়নি।</p>
+</section>
+
+<section class="panel">
+  <h2>🔄 Exchange Points</h2>
+  <p>১০০ Points = ৳২০ Real Money</p>
+  <form method="post" action="/exchange" class="fields">
+    <label>Points to exchange
+      <input type="number" name="points" min="100" step="100" required placeholder="যেমন 100">
+    </label>
+    <button class="btn">Exchange to Real Money</button>
+  </form>
+  <small>Exchange শুধু পর্যাপ্ত verified Reward Pool থাকলে হবে।</small>
+</section>
+
+<section class="grid">
+  <article><b>👥 Referral</b><h2>{{referrals}}</h2><a href="/referral">Open referral link →</a></article>
+  <article><b>🎁 Daily Check-in</b><p>Tracker only; cash reward is disabled.</p>
+    <form method="post" action="/daily-bonus"><button class="btn">Check in</button></form>
+  </article>
+  <article><b>🏆 Leaderboard</b><p>Coming later</p></article>
+  
+</section>
+
+<section class="panel">
+  <h2>Withdraw to bKash / Nagad</h2>
+  <form method="post" action="/withdraw" class="fields">
+    <label>Amount (৳)<input type="number" name="amount_taka" min="150" required></label>
+    <label>Method<select name="method"><option>bKash</option><option>Nagad</option></select></label>
+    <label>Wallet number<input name="account" inputmode="numeric" required></label>
+    <button class="btn">Request withdrawal</button>
+  </form>
+  <small>Minimum ৳150. Request pending থাকবে; এখনো automatic payment চালু হয়নি।</small>
+</section>
+
+<section class="panel">
+  <h2>Transactions</h2>
+  {% for t in tx %}
+  <div class="line">
+    <span>{{t["note"]}}<small>{{t["created_at"]}}</small></span>
+    <b>৳{{"%.2f"|format(t["amount_paisa"]/100)}}</b>
+  </div>
+  {% else %}
+  <p>No transactions yet.</p>
+  {% endfor %}
+</section>
+
+<section class="panel">
+  <h2>Withdrawals</h2>
+  {% for w in withdrawals %}
+  <div class="line">
+    <span>{{w["method"]}} · {{w["account"]}}</span>
+    <b>{{w["status"]}} ৳{{"%.2f"|format(w["amount_paisa"]/100)}}</b>
+  </div>
+  {% else %}
+  <p>No withdrawal requests.</p>
+  {% endfor %}
+</section>
+
+
+<section class="panel" style="margin-top:25px;text-align:center">
+<h2>🎧 Money -$ SUPPORT CENTER</h2>
+<p>Need help? Contact us or join our community.</p>
+
+<a class="btn" style="display:block;margin:12px 0"
+href="mailto:shawon2khing@gmail.com">
+✉️ Email Support
+</a>
+
+<a class="btn" style="display:block;margin:12px 0;background:#229ED9"
+href="https://t.me/shawonx007" target="_blank" rel="noopener">
+✈️ Telegram Support
+</a>
+
+<a class="btn" style="display:block;margin:12px 0;background:#1686c9"
+href="https://t.me/+BWQ65n-8q0BkMTNl" target="_blank" rel="noopener">
+👥 Join Our Telegram Group
+</a>
+
+<small>Money -$ Customer Support</small>
+</section>
+
+{% endblock %}
